@@ -2,7 +2,8 @@ const express = require('express');
 const helmet = require('helmet');
 const session = require('express-session');
 const transactionRoutes = require('./routes/transaction.routes');
-
+const categoryRoutes = require('./routes/category.routes');
+const dashboardRoutes = require('./routes/dashboard.routes');
 const authRoutes = require('./routes/auth.routes');
 
 const app = express();
@@ -26,6 +27,8 @@ app.use(session({
 // Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/transactions', transactionRoutes);
+app.use('/api/categories', categoryRoutes);
+app.use('/api/dashboard', dashboardRoutes);
 
 // Health check route
 app.get('/api/health', (req, res) => {
