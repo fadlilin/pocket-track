@@ -11,7 +11,7 @@ async function createTransaction(req, res) {
             amount,
             description,
             transaction_date
-        } = req.body;
+        } = req.body || {};
 
         // Validate required fields
         if (
@@ -72,6 +72,17 @@ async function createTransaction(req, res) {
             return res.status(400).json({
                 status: 'error',
                 message: 'Date must use a valid YYYY-MM-DD format.'
+            });
+        }
+
+        if (
+            description !== undefined &&
+            description !== null &&
+            typeof description !== 'string'
+        ) {
+            return res.status(400).json({
+                status: 'error',
+                message: 'Description must be a string.'
             });
         }
 

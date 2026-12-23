@@ -34,7 +34,7 @@ async function createCategory(req, res) {
     try {
         const userId = req.session.user.id;
 
-        const { name, type, color } = req.body;
+        const { name, type, color } = req.body || {};
 
         // Validate required fields
         if (!name || !type) {
@@ -121,7 +121,7 @@ async function updateCategory(req, res) {
         const userId = req.session.user.id;
         const categoryId = Number(req.params.id);
 
-        const { name, type, color } = req.body;
+        const { name, type, color } = req.body || {};
 
         // Validate category ID
         if (!Number.isSafeInteger(categoryId) || categoryId <= 0) {

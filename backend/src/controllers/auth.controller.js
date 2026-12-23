@@ -3,13 +3,34 @@ const bcrypt = require('bcrypt');
 
 async function register(req, res) {
     try {
-        const { name, email, password } = req.body;
+        const { name, email, password } = req.body || {};
 
         // Validate input
         if (!name || !email || !password) {
             return res.status(400).json({
                 status: 'error',
                 message: 'Name, email, and password are required.'
+            });
+        }
+
+        if (typeof name !== 'string') {
+            return res.status(400).json({
+                status: 'error',
+                message: 'Name must be a string.'
+            });
+        }
+
+        if (typeof email !== 'string') {
+            return res.status(400).json({
+                status: 'error',
+                message: 'Email must be a string.'
+            });
+        }
+
+        if (typeof password !== 'string') {
+            return res.status(400).json({
+                status: 'error',
+                message: 'Password must be a string.'
             });
         }
 
@@ -83,13 +104,27 @@ async function register(req, res) {
 
 async function login(req, res) {
     try {
-        const { email, password } = req.body;
+        const { email, password } = req.body || {};
 
         // Validate input
         if (!email || !password) {
             return res.status(400).json({
                 status: 'error',
                 message: 'Email and password are required.'
+            });
+        }
+
+        if (typeof email !== 'string') {
+            return res.status(400).json({
+                status: 'error',
+                message: 'Email must be a string.'
+            });
+        }
+
+        if (typeof password !== 'string') {
+            return res.status(400).json({
+                status: 'error',
+                message: 'Password must be a string.'
             });
         }
 
@@ -169,7 +204,7 @@ async function login(req, res) {
 
 async function logout(req, res) {
     try {
-        if (!req.session.user) {
+        if (!req.session || !req.session.user) {
             return res.status(401).json({
                 status: 'error',
                 message: 'You are not logged in.'
